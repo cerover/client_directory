@@ -1,5 +1,3 @@
-//go:build !wasm
-
 // Package stories trae las historias de usuario del directorio de pacientes (H-PATIENT-<NN>) y lo que las historias
 // de otros dominios necesitan de él, hecho por su propia pantalla. Corre con webtyp.com/apptest.
 package stories

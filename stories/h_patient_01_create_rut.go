@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package stories
 
 import (
@@ -41,6 +39,7 @@ var CreatePatientValidatesRUT = apptest.Story[Given]{
 		admin.FillField(clientdirectory.Client_.Rut, patientRUT1)
 		admin.FillField(clientdirectory.Client_.Name, patientName1)
 		admin.ExpectPageText(patientName1)
+		admin.Find(widget.NameField.Class(widget.PartCheckOption)).ExpectState(widget.Selected)
 
 		// Segundo paciente con el mismo RUT: se rechaza por repetido.
 		admin.FindButton(crudToggle).Click()
