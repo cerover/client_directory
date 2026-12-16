@@ -76,7 +76,7 @@ func (m *Module) FindPatient(tenantID, documentNumber string) (id, name, phone, 
 	return foundPatient.Id, foundPatient.Name, foundPatient.Phone, foundPatient.Email, true, nil
 }
 
-// CreatePatient crea un paciente activo con RUT y devuelve su id. Documento ya registrado ⇒ ErrRutAlreadyExists.
+// CreatePatient crea un paciente con RUT y devuelve su id; IsActive respeta Deps.ActiveByDefault (por defecto false). Documento ya registrado ⇒ ErrRutAlreadyExists.
 // Ejemplo: id, err := m.CreatePatient("t1", newID, "12.345.678-5", "Ana", "+56911223344", "ana@correo.cl")
 func (m *Module) CreatePatient(tenantID, id, documentNumber, name, phone, email string) (string, error) {
 	if tenantID != m.tenantID {
@@ -93,7 +93,7 @@ func (m *Module) CreatePatient(tenantID, id, documentNumber, name, phone, email 
 		Name:         name,
 		Phone:        phone,
 		Email:        email,
-		IsActive:     true,
+		IsActive:     m.activeByDefault,
 	}
 	err := m.store.Atomic(func(tx crud.Tx) error {
 		if _, err := p.Create(crud.CurrentUser{}, tx, m); err != nil {

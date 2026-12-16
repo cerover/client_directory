@@ -18,7 +18,7 @@ Los datos clínicos (fichas, diagnósticos, atenciones) pertenecen exclusivament
 | `definition_gen.go` | Generado por `definitionc`: tipos, esquema y `MountOperations`/`Definition()` del módulo. No se edita. | Generado |
 | `rule_patient_create.go`, `rule_patient_update.go`, `rule_patient_search.go` | Reglas de crear (validación y unicidad de documento por clínica), actualizar y buscar. | Dominio |
 | `store.go` | `StorePatient()`: el almacén de pacientes sellado por tenant. | Módulo |
-| `module.go` | Constructor `New`, inyección de dependencias (`TenantID`, `IDs`, `Publisher`, `ValidateRUT`) y creación de `TenantStore`. | Módulo |
+| `module.go` | Constructor `New`, inyección de dependencias (`TenantID`, `IDs`, `Publisher`, `ValidateRUT`, `ActiveByDefault`) y creación de `TenantStore`. Un paciente nuevo nace inactivo salvo que la app habilite `ActiveByDefault: true`. | Módulo |
 | `readers.go` | Lectores de interoperabilidad entre módulos con tipos planos (`GetPatient`, `FindPatient`, `CreatePatient`). | Integración |
 | `import.go` | Carga e importación idempotente de registros históricos (`ImportPatient`). | Dominio |
 | `view.go` | Configuración de vistas paginadas en el navegador mediante `view.NewCallerLister`. | UI Browser |

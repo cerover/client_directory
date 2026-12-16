@@ -23,7 +23,7 @@ Montadas por `MountOperations`, que `definitionc` genera en [`definition_gen.go`
 | `patient_directory.patient.create` | `POST /api/patient_directory/patient` | Create | Registro de paciente con validación de documento y unicidad ([`rule_patient_create.go`](rule_patient_create.go)) |
 | `patient_directory.patient.update` | `PATCH /api/patient_directory/patient` | Update | Modificación de campos permitidos o desactivación (`is_active = false`) ([`rule_patient_update.go`](rule_patient_update.go)) |
 
-*Nota: no existe la operación de borrar. Los pacientes se desactivan, nunca se eliminan físicamente. `crud` publica `patient_directory.patient.created` y `patient_directory.patient.updated` con un `*crud.Change` tras cada commit; desactivar es un `updated` cuyo `Fields` incluye `is_active`.*
+*Nota: no existe la operación de borrar. Los pacientes se desactivan, nunca se eliminan físicamente. Un paciente nuevo nace inactivo por defecto (`Deps.ActiveByDefault == false` y `ui.Options{ActiveByDefault: false}`); la aplicación consumidora debe habilitar `ActiveByDefault: true` (en `Deps`, `ui.ScreensWith` y `ui.NewPatientStep`) si desea que nazcan activos. `crud` publica `patient_directory.patient.created` y `patient_directory.patient.updated` con un `*crud.Change` tras cada commit; desactivar es un `updated` cuyo `Fields` incluye `is_active`.*
 
 ## 2. Antes de comenzar
 
@@ -84,3 +84,5 @@ func consultar(m *patientdirectory.Module, tenantID, id string) {
 |---|---|---|
 | 1 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | ¿Cómo interactúan el modelo, el almacén multitenant y las reglas de dominio? |
 | 2 | [docs/TESTS.md](docs/TESTS.md) | ¿Cuáles son los contratos y escenarios de prueba verificados en suite? |
+
+Sin conexión: `SyncRules`/`SyncTables` (D22).

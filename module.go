@@ -19,15 +19,18 @@ type Deps struct {
 	// Countries is the installation's default country and which countries come first (App.Countries):
 	// required. The module holds no country code or prefix of its own.
 	Countries country.Catalog
+	// ActiveByDefault indica si un paciente nuevo nace activo (por defecto false: cerrado por defecto).
+	ActiveByDefault bool
 }
 
 type Module struct {
-	db          *orm.DB
-	store       *orm.Store
-	pub         events.Publisher
-	validateRUT func(string) (string, error)
-	tenantID    string
-	countries   country.Catalog
+	db              *orm.DB
+	store           *orm.Store
+	pub             events.Publisher
+	validateRUT     func(string) (string, error)
+	tenantID        string
+	countries       country.Catalog
+	activeByDefault bool
 }
 
 func depErr(name string) error {
@@ -53,12 +56,13 @@ func New(db *orm.DB, deps Deps) (*Module, error) {
 		return nil, depErr("IDs")
 	}
 	return &Module{
-		db:          db,
-		store:       orm.TenantStore(db, deps.TenantID, deps.IDs),
-		pub:         deps.Publisher,
-		validateRUT: deps.ValidateRUT,
-		tenantID:    deps.TenantID,
-		countries:   deps.Countries,
+		db:              db,
+		store:           orm.TenantStore(db, deps.TenantID, deps.IDs),
+		pub:             deps.Publisher,
+		validateRUT:     deps.ValidateRUT,
+		tenantID:        deps.TenantID,
+		countries:       deps.Countries,
+		activeByDefault: deps.ActiveByDefault,
 	}, nil
 }
 

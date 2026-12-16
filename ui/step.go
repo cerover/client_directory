@@ -29,9 +29,10 @@ const (
 //
 // Ejemplo: step := ui.NewPatientStep(d); el = step.Render(func(id, name string) { /* avanzar */ })
 type PatientStep struct {
-	caller router.Caller
-	ids    model.IDGenerator
-	deps   view.BrowserDeps
+	caller          router.Caller
+	ids             model.IDGenerator
+	deps            view.BrowserDeps
+	activeByDefault bool
 
 	document, name, phone, email *SignalString
 	errMsg                       *SignalString
@@ -40,9 +41,14 @@ type PatientStep struct {
 }
 
 // NewPatientStep arma el paso con lo que la app entrega a las pantallas (conexión, ids, países).
-func NewPatientStep(d view.BrowserDeps) *PatientStep {
+// Si no se pasan Options, los pacientes nuevos nacen inactivos (cerrado por defecto).
+func NewPatientStep(d view.BrowserDeps, opts ...Options) *PatientStep {
+	activeByDefault := false
+	if len(opts) > 0 {
+		activeByDefault = opts[0].ActiveByDefault
+	}
 	return &PatientStep{
-		caller: d.Caller, ids: d.IDs, deps: d,
+		caller: d.Caller, ids: d.IDs, deps: d, activeByDefault: activeByDefault,
 		document: NewString(""), name: NewString(""), phone: NewString(""), email: NewString(""),
 		errMsg: NewString(""), result: NewNodes(),
 	}
@@ -112,7 +118,7 @@ func (s *PatientStep) register() {
 	s.errMsg.Set("")
 	p := &clientdirectory.Client{
 		Id: s.ids.NewID(), Rut: s.document.Get(), DocumentType: kinds.InitialDocument(s.deps.Countries),
-		Name: s.name.Get(), Phone: s.phone.Get(), Email: s.email.Get(), IsActive: true,
+		Name: s.name.Get(), Phone: s.phone.Get(), Email: s.email.Get(), IsActive: s.activeByDefault,
 	}
 	var saved clientdirectory.Client
 	s.caller.Call(s.operation(model.Create), &crud.CreateArgs{Records: []model.Model{p}}, &saved, func(err error) {

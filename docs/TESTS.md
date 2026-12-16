@@ -16,7 +16,7 @@
 | [TestSearch_ByRutPhoneName](../tests/crud_test.go) | Cuatro pacientes registrados; búsqueda por RUT, por dígitos de teléfono, por fragmento de nombre y por número de pasaporte (sin distinguir mayúsculas) retorna exactamente una coincidencia cada una; una búsqueda sin texto no muestra ningún paciente. |
 | [TestDelete_DoesNotExist](../tests/crud_test.go) | Invocación de la operación eliminada `patient_d` falla con operación desconocida al no permitirse `model.Delete`. |
 | [TestImport_Idempotent](../tests/crud_test.go) | `ImportPatient` ejecutado dos veces con el mismo ID mantiene una sola fila con los campos de la segunda llamada. |
-| [TestDemo_Valid](../tests/demo_test.go) | `seed.Demo()` se ejecuta sin error en WASM, su validación es limpia y expone al menos una pantalla. |
+| [TestDemo_EveryCaseOpens](../tests/demo_test.go) | Cada caso de la demo (`seed.Demo`) abre en el navegador y muestra sus pantallas |
 | [TestMigrate](../migrate/migrate_test.go) | Aplica migraciones DDL de esquemas de paciente sobre base de datos relacional. |
 | [TestCreatePatientDefaultsToRUT](../tests/document_test.go) | La creación de paciente sin especificar tipo de documento asume `DocumentRUT` por defecto. |
 | [TestInactivePatientSaves](../tests/document_test.go) | Un paciente inactivo (`is_active: false`) se almacena correctamente. |
@@ -58,3 +58,6 @@
 | [TestPhone_InternationalThroughCrudDefaultCountryThroughImport](../tests/country_phone_test.go) | Por `crud` un teléfono sin prefijo es rechazado en `phone` y uno internacional se acepta; `ImportPatient` normaliza uno nacional con el país por defecto (`+56911111111`). |
 | [TestSearch_FoldsAccentsAndDocumentPunctuation](../tests/crud_test.go) | «lucia», «LUCÍA PEREZ», «13047980», «13.047.980-0» y el teléfono sin espacios encuentran al paciente |
 | [TestPatientBirthdate](../tests/patient_test.go) | La fecha de nacimiento del paciente se valida y persiste correctamente. |
+| [TestSync_PatientsAreOnlyTodaysAgenda](../tests/sync_test.go) | el equipo recibe solo los pacientes de la agenda de hoy; sin agenda, ninguno |
+| [TestActiveDefault_ClosedByDefault](../tests/active_default_test.go) | Con `Deps{}` y `ui.Screens(d)` por defecto, un paciente nuevo nace inactivo (`IsActive == false`). |
+| [TestActiveDefault_EnabledByApp](../tests/active_default_test.go) | Con `Deps{ActiveByDefault: true}` y `ui.ScreensWith(d, ui.Options{ActiveByDefault: true})`, un paciente nuevo nace activo (`IsActive == true`). |
