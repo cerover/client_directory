@@ -5,7 +5,7 @@ go 1.27.4
 replace github.com/veltylabs/client_directory => ../
 
 require (
-	github.com/veltylabs/client_directory v0.1.156
+	github.com/veltylabs/client_directory v0.1.157
 	webtyp.com/apptest v0.0.16
 	webtyp.com/components v0.8.102
 	webtyp.com/widget v0.6.61
@@ -26,14 +26,14 @@ require (
 	webtyp.com/base64 v0.0.6 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
-	webtyp.com/changelog v0.2.75 // indirect
+	webtyp.com/changelog v0.2.76 // indirect
 	webtyp.com/color v0.1.20 // indirect
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.6 // indirect
 	webtyp.com/crud v0.0.55 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/css v0.4.44 // indirect
-	webtyp.com/dbsync v0.3.124 // indirect
+	webtyp.com/dbsync v0.3.125 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/ddl v0.0.68 // indirect
 	webtyp.com/definitioncheck v0.0.18 // indirect
@@ -53,7 +53,7 @@ require (
 	webtyp.com/font v0.0.8 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/html v0.0.36 // indirect
-	webtyp.com/idempotency v0.1.40 // indirect
+	webtyp.com/idempotency v0.1.41 // indirect
 	webtyp.com/image v0.1.30 // indirect
 	webtyp.com/input v0.2.20 // indirect
 	webtyp.com/js v0.1.13 // indirect
@@ -65,8 +65,8 @@ require (
 	webtyp.com/model v0.2.37 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/orm v0.12.77 // indirect
-	webtyp.com/outbox v0.1.79 // indirect
+	webtyp.com/orm v0.12.78 // indirect
+	webtyp.com/outbox v0.1.80 // indirect
 	webtyp.com/postgres v0.4.56 // indirect
 	webtyp.com/pwa v0.2.61 // indirect
 	webtyp.com/router v0.5.28 // indirect
