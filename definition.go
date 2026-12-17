@@ -12,9 +12,9 @@ import (
 // pertenecen a clinical_encounter y nunca deben agregarse aquí.
 //
 // rut NO lleva la marca Unique a propósito: la propiedad Unique de model.FieldDB es
-// de columna única, y un RUT es único por TENANT, no globalmente. La restricción
-// se aplica en CreatePatient contra ErrRutAlreadyExists —la misma regla de capa de
-// aplicación que device_manager aplica a una IP de dispositivo.
+// de columna única, y un RUT es único por TENANT, no globalmente. Tampoco el índice
+// compuesto es Unique: la restricción de documento repetido la sigue aplicando la regla
+// sameDocument, que también mira document_country y excluye DocumentUnverified.
 var Definition = model.ModuleDefinition{
 	Name:       "client_directory",
 	Entities:   []model.Definition{ClientModel},
@@ -46,6 +46,7 @@ var ClientModel = model.Definition{
 		{Name: "is_active", Type: input.Checkbox(), Label: "Active patient", Help: "Uncheck to retire the patient; the record is never deleted."},
 		{Name: "updated_at", Type: model.NanoTime(), OmitEmpty: true, ServerOnly: true},
 	},
+	Indexes: []model.Index{{Fields: []string{"tenant_id", "document_type", "rut"}}},
 }
 
 const (

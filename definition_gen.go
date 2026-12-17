@@ -4,7 +4,6 @@ package clientdirectory
 
 import (
 	"webtyp.com/model"
-	"webtyp.com/orm"
 	"webtyp.com/crud"
 	"webtyp.com/time"
 )
@@ -93,6 +92,8 @@ func (m *Client) Item() model.Item {
 	return model.Item{ID: m.Id, Label: m.Name, Description: model.JoinItem(m.Rut, m.DocumentType)}
 }
 
+func (*Client) Indexes() []model.Index { return ClientModel.Indexes }
+
 var Client_ = struct {
 	Id string
 	TenantId string
@@ -125,23 +126,6 @@ var Client_ = struct {
 	Notes: "notes",
 	IsActive: "is_active",
 	UpdatedAt: "updated_at",
-}
-
-func ReadOneClient(qb *orm.QB, model *Client) (*Client, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllClient(qb *orm.QB) (ClientList, error) {
-	var results ClientList
-	err := qb.ReadAll(
-		func() model.Model { return &Client{} },
-		func(m model.Model) { results = append(results, m.(*Client)) },
-	)
-	return results, err
 }
 
 // ModelName is the module identity: Definition.Name.
