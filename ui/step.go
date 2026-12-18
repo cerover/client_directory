@@ -3,6 +3,7 @@ package ui
 import (
 	clientdirectory "github.com/veltylabs/client_directory"
 	"github.com/veltylabs/client_directory/kinds"
+	"webtyp.com/components/searchbar"
 	"webtyp.com/crud"
 	. "webtyp.com/dom"
 	h "webtyp.com/html"
@@ -14,8 +15,7 @@ import (
 )
 
 const (
-	textDocumentNumber lang.Text = "Document number"
-	textSearchPatient  lang.Text = "Search patient"
+	textSearchPatient  lang.Text = "Search patient: 12.345.678-9 or name"
 	textFullName       lang.Text = "Full name"
 	textPhone          lang.Text = "Phone"
 	textEmail          lang.Text = "Email"
@@ -58,10 +58,14 @@ func NewPatientStep(d view.BrowserDeps, opts ...Options) *PatientStep {
 func (s *PatientStep) Render(choose func(id, name string)) *Element {
 	s.choose = choose
 	s.result = NewNodes()
+	bar := &searchbar.SearchBar{Placeholder: textSearchPatient}
+	bar.OnFilterChange(func(term string) {
+		s.document.Set(term)
+		s.search()
+	})
 	return h.Div().Child(
 		h.P().Attr("role", "alert").BindText(s.errMsg),
-		field(textDocumentNumber, "patient-document", "text", s.document),
-		button("patient-search", textSearchPatient, s.search),
+		bar.Render(),
 		h.Div().BindChildren(s.result),
 	)
 }
@@ -80,7 +84,8 @@ func (s *PatientStep) operation(action model.Action) router.Operation {
 	return router.Operation{Module: clientdirectory.ModelName, Entity: (&clientdirectory.Client{}).ModelName(), Action: action}
 }
 
-// search busca por el documento escrito; sin coincidencia exacta ofrece registrar.
+// search busca por lo escrito (documento o nombre): una coincidencia exacta de documento o una única ficha se muestra
+// sola, varias se listan para elegir y ninguna ofrece registrar.
 func (s *PatientStep) search() {
 	s.errMsg.Set("")
 	s.result.Set(nil)
@@ -101,7 +106,14 @@ func (s *PatientStep) search() {
 				return
 			}
 		}
-		s.result.Set([]*Element{s.registerForm()})
+		switch len(found) {
+		case 0:
+			s.result.Set([]*Element{s.registerForm()})
+		case 1:
+			s.showCard(*found[0])
+		default:
+			s.showMatches(found)
+		}
 	})
 }
 
@@ -130,9 +142,19 @@ func (s *PatientStep) register() {
 	})
 }
 
+// showMatches lista las fichas encontradas; elegir una la muestra con su botón «Continue».
+func (s *PatientStep) showMatches(found clientdirectory.ClientList) {
+	rows := make([]*Element, 0, len(found))
+	for _, p := range found {
+		client := *p
+		rows = append(rows, h.Button().Attr("type", "button").Text(input.FormatName(client.Name)+" · "+input.FormatRUT(client.Rut)).OnClick(func(Event) { s.showCard(client) }))
+	}
+	s.result.Set(rows)
+}
+
 func (s *PatientStep) showCard(p clientdirectory.Client) {
 	s.result.Set([]*Element{h.Div().Child(
-		h.Strong().Text(p.Name),
+		h.Strong().Text(input.FormatName(p.Name)),
 		h.P().Text(p.Phone),
 		button("patient-continue", textUseThisPatient, func() { s.choose(p.Id, p.Name) }),
 	)})

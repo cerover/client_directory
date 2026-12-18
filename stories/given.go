@@ -36,8 +36,7 @@ func AddPatient(ses *apptest.Session, rut, name string) {
 
 // FillNewPatientInStep busca un RUT inexistente en el paso «Paciente» de la reserva, registra al paciente nuevo y avanza.
 func FillNewPatientInStep(ses *apptest.Session, rut, name, phone, email string) {
-	ses.FillField("patient-document", rut)
-	ses.FindButton("patient-search").Click()
+	ses.Find(clsSearchInput).Search(rut)
 	ses.FillField("patient-name", name)
 	ses.FillField("patient-phone", phone)
 	ses.FillField("patient-email", email)
@@ -48,8 +47,7 @@ func FillNewPatientInStep(ses *apptest.Session, rut, name, phone, email string) 
 
 // PickExistingPatientInStep busca un paciente existente por RUT en el paso «Paciente» de la reserva y avanza.
 func PickExistingPatientInStep(ses *apptest.Session, rut, name string) {
-	ses.FillField("patient-document", rut)
-	ses.FindButton("patient-search").Click()
+	ses.Find(clsSearchInput).Search(rut)
 	ses.ExpectPageText(name)
 	ses.FindButton("patient-continue").Click()
 }
