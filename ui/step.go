@@ -3,24 +3,26 @@ package ui
 import (
 	clientdirectory "github.com/veltylabs/client_directory"
 	"github.com/veltylabs/client_directory/kinds"
-	"webtyp.com/components/searchbar"
+	"webtyp.com/components/selectsearch"
 	"webtyp.com/crud"
 	. "webtyp.com/dom"
+	"webtyp.com/fmt"
 	h "webtyp.com/html"
 	"webtyp.com/input"
 	"webtyp.com/lang"
 	"webtyp.com/model"
 	"webtyp.com/router"
+	"webtyp.com/time"
 	"webtyp.com/view"
 )
 
 const (
-	textSearchPatient  lang.Text = "Search patient: 12.345.678-9 or name"
-	textFullName       lang.Text = "Full name"
-	textPhone          lang.Text = "Phone"
-	textEmail          lang.Text = "Email"
-	textRegisterNew    lang.Text = "Register patient"
-	textUseThisPatient lang.Text = "Continue"
+	textSearchPatient lang.Text = "Search patient: 12.345.678-9 or name"
+	textFullName      lang.Text = "Full name"
+	textPhone         lang.Text = "Phone"
+	textEmail         lang.Text = "Email"
+	textRegisterNew   lang.Text = "Register patient"
+	textYears         lang.Text = "years"
 )
 
 // PatientStep es el paso «paciente» de una pantalla de otro módulo (p. ej. la reserva de mesón): el personal escribe
@@ -38,6 +40,8 @@ type PatientStep struct {
 	errMsg                       *SignalString
 	result                       *SignalNodes
 	choose                       func(id, name string)
+	sel                          *selectsearch.SelectSearch
+	lastFound                    clientdirectory.ClientList
 }
 
 // NewPatientStep arma el paso con lo que la app entrega a las pantallas (conexión, ids, países).
@@ -58,16 +62,32 @@ func NewPatientStep(d view.BrowserDeps, opts ...Options) *PatientStep {
 func (s *PatientStep) Render(choose func(id, name string)) *Element {
 	s.choose = choose
 	s.result = NewNodes()
-	bar := &searchbar.SearchBar{Placeholder: textSearchPatient}
-	bar.OnFilterChange(func(term string) {
+	sel := &selectsearch.SelectSearch{
+		Placeholder: textSearchPatient,
+		Clearable:   true,
+		SearchFirst: true,
+		OnSelect: func(id, _ string) {
+			s.choose(id, s.nameFor(id))
+		},
+	}
+	s.sel = sel
+	sel.Init(nil)
+	sel.OnFilterChange(func(term string) {
 		s.document.Set(term)
 		s.search()
 	})
 	return h.Div().Child(
 		h.P().Attr("role", "alert").BindText(s.errMsg),
-		bar.Render(),
+		sel.Render(),
 		h.Div().BindChildren(s.result),
 	)
+}
+
+// Focus enfoca el buscador de pacientes si está montado.
+func (s *PatientStep) Focus() {
+	if s.sel != nil {
+		s.sel.Focus()
+	}
 }
 
 // Reset deja el paso limpio para una reserva nueva.
@@ -78,14 +98,18 @@ func (s *PatientStep) Reset() {
 	s.name.Set("")
 	s.phone.Set("")
 	s.email.Set("")
+	if s.sel != nil {
+		s.sel.Clear()
+	}
 }
 
 func (s *PatientStep) operation(action model.Action) router.Operation {
 	return router.Operation{Module: clientdirectory.ModelName, Entity: (&clientdirectory.Client{}).ModelName(), Action: action}
 }
 
-// search busca por lo escrito (documento o nombre): una coincidencia exacta de documento o una única ficha se muestra
-// sola, varias se listan para elegir y ninguna ofrece registrar.
+// search busca por lo escrito (documento o nombre): una coincidencia exacta de documento elige al paciente de
+// inmediato, sin paso de confirmación (quien llama ya sabe qué hacer con él); por nombre se listan las fichas para
+// elegir una (escribir a medias nunca elige solo) y ninguna ofrece registrar.
 func (s *PatientStep) search() {
 	s.errMsg.Set("")
 	s.result.Set(nil)
@@ -102,18 +126,18 @@ func (s *PatientStep) search() {
 		}
 		for _, p := range found {
 			if p.Rut == want || p.Rut == doc {
-				s.showCard(*p)
+				s.pick(*p)
 				return
 			}
 		}
-		switch len(found) {
-		case 0:
+		if len(found) == 0 {
+			if s.sel != nil {
+				s.sel.SetOptions(nil)
+			}
 			s.result.Set([]*Element{s.registerForm()})
-		case 1:
-			s.showCard(*found[0])
-		default:
-			s.showMatches(found)
+			return
 		}
+		s.showMatches(found)
 	})
 }
 
@@ -138,26 +162,53 @@ func (s *PatientStep) register() {
 			s.errMsg.Set(err.Error())
 			return
 		}
-		s.showCard(saved)
+		s.pick(saved)
 	})
 }
 
-// showMatches lista las fichas encontradas; elegir una la muestra con su botón «Continue».
+// showMatches lista las fichas encontradas; tocar una la elige.
 func (s *PatientStep) showMatches(found clientdirectory.ClientList) {
-	rows := make([]*Element, 0, len(found))
-	for _, p := range found {
-		client := *p
-		rows = append(rows, h.Button().Attr("type", "button").Text(input.FormatName(client.Name)+" · "+input.FormatRUT(client.Rut)).OnClick(func(Event) { s.showCard(client) }))
+	s.lastFound = found
+	if s.sel == nil {
+		return
 	}
-	s.result.Set(rows)
+	today := time.FormatISO8601(time.NowUnix())
+	if len(today) >= 10 {
+		today = today[:10]
+	}
+	opts := make([]selectsearch.SsOption, 0, len(found))
+	for _, p := range found {
+		sub := input.FormatRUT(p.Rut)
+		if age := time.AgeYears(p.Birthdate, today); age > 0 {
+			ageText := fmt.Convert(age).String() + " " + lang.Translate(textYears).String()
+			if sub != "" {
+				sub += " · " + ageText
+			} else {
+				sub = ageText
+			}
+		}
+		opts = append(opts, selectsearch.SsOption{
+			ID:       p.Id,
+			Label:    input.FormatName(p.Name),
+			Sublabel: sub,
+		})
+	}
+	s.sel.SetOptions(opts)
 }
 
-func (s *PatientStep) showCard(p clientdirectory.Client) {
-	s.result.Set([]*Element{h.Div().Child(
-		h.Strong().Text(input.FormatName(p.Name)),
-		h.P().Text(p.Phone),
-		button("patient-continue", textUseThisPatient, func() { s.choose(p.Id, p.Name) }),
-	)})
+func (s *PatientStep) nameFor(id string) string {
+	for _, p := range s.lastFound {
+		if p.Id == id {
+			return p.Name
+		}
+	}
+	return ""
+}
+
+// pick elige al paciente y deja el buscador limpio.
+func (s *PatientStep) pick(p clientdirectory.Client) {
+	s.result.Set(nil)
+	s.choose(p.Id, p.Name)
 }
 
 func field(label lang.Text, name, kind string, value *SignalString) *Element {

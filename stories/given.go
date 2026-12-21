@@ -42,12 +42,10 @@ func FillNewPatientInStep(ses *apptest.Session, rut, name, phone, email string) 
 	ses.FillField("patient-email", email)
 	ses.FindButton("patient-register").Click()
 	ses.ExpectPageText(name)
-	ses.FindButton("patient-continue").Click()
 }
 
 // PickExistingPatientInStep busca un paciente existente por RUT en el paso «Paciente» de la reserva y avanza.
 func PickExistingPatientInStep(ses *apptest.Session, rut, name string) {
 	ses.Find(clsSearchInput).Search(rut)
 	ses.ExpectPageText(name)
-	ses.FindButton("patient-continue").Click()
 }
