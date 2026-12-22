@@ -3,7 +3,7 @@ module github.com/veltylabs/client_directory
 go 1.27.4
 
 require (
-	webtyp.com/components v0.8.106
+	webtyp.com/components v0.8.107
 	webtyp.com/country v0.0.6
 	webtyp.com/crud v0.0.56
 	webtyp.com/dbsync v0.3.127
@@ -26,7 +26,7 @@ require (
 )
 
 require (
-	github.com/veltylabs/client_directory/stories v0.1.164 // indirect
+	github.com/veltylabs/client_directory/stories v0.1.165 // indirect
 	webtyp.com/await v0.1.3 // indirect
 	webtyp.com/backoff v0.2.5 // indirect
 	webtyp.com/base64 v0.0.6 // indirect
