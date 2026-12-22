@@ -6,7 +6,7 @@ require (
 	webtyp.com/components v0.8.106
 	webtyp.com/country v0.0.6
 	webtyp.com/crud v0.0.56
-	webtyp.com/dbsync v0.3.126
+	webtyp.com/dbsync v0.3.127
 	webtyp.com/ddl v0.0.68
 	webtyp.com/dom v0.13.48
 	webtyp.com/events v0.1.23
@@ -26,7 +26,7 @@ require (
 )
 
 require (
-	github.com/veltylabs/client_directory/stories v0.1.163 // indirect
+	github.com/veltylabs/client_directory/stories v0.1.164 // indirect
 	webtyp.com/await v0.1.3 // indirect
 	webtyp.com/backoff v0.2.5 // indirect
 	webtyp.com/base64 v0.0.6 // indirect
@@ -47,14 +47,14 @@ require (
 	webtyp.com/gamepad v0.0.5 // indirect
 	webtyp.com/icons v0.0.64 // indirect
 	webtyp.com/idempotency v0.1.41 // indirect
-	webtyp.com/image v0.1.37 // indirect
+	webtyp.com/image v0.1.38 // indirect
 	webtyp.com/js v0.1.14 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/jsvalue v0.1.29 // indirect
 	webtyp.com/media v0.0.58 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/outbox v0.1.80 // indirect
-	webtyp.com/preferences v0.0.35 // indirect
+	webtyp.com/preferences v0.0.36 // indirect
 	webtyp.com/print v0.0.6 // indirect
 	webtyp.com/rpc v0.2.64 // indirect
 	webtyp.com/securityevent v0.0.13 // indirect
