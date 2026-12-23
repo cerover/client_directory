@@ -5,11 +5,11 @@ go 1.27.4
 replace github.com/cerover/client_directory => ..
 
 require (
-	github.com/cerover/client_directory v0.1.169
+	github.com/cerover/client_directory v0.1.170
 	webtyp.com/apptest v0.0.30
 	webtyp.com/components v0.8.109
 	webtyp.com/components/drive v0.8.109
-	webtyp.com/lang v0.1.26
+	webtyp.com/lang v0.1.27
 	webtyp.com/widget v0.6.61
 )
 
@@ -24,18 +24,18 @@ require (
 	golang.org/x/tools v0.51.0 // indirect
 	webtyp.com/artifacts v0.1.23 // indirect
 	webtyp.com/await v0.1.3 // indirect
-	webtyp.com/backoff v0.2.6 // indirect
+	webtyp.com/backoff v0.2.7 // indirect
 	webtyp.com/base64 v0.0.7 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
-	webtyp.com/changelog v0.2.80 // indirect
+	webtyp.com/changelog v0.2.81 // indirect
 	webtyp.com/color v0.1.21 // indirect
 	webtyp.com/context v0.0.25 // indirect
-	webtyp.com/country v0.0.6 // indirect
-	webtyp.com/crud v0.0.59 // indirect
+	webtyp.com/country v0.0.7 // indirect
+	webtyp.com/crud v0.0.60 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/css v0.4.45 // indirect
-	webtyp.com/dbsync v0.3.130 // indirect
+	webtyp.com/dbsync v0.3.131 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/ddl v0.0.69 // indirect
 	webtyp.com/definitioncheck v0.0.20 // indirect
@@ -47,7 +47,7 @@ require (
 	webtyp.com/env v0.1.11 // indirect
 	webtyp.com/escape v0.1.2 // indirect
 	webtyp.com/events v0.1.24 // indirect
-	webtyp.com/fetch v0.1.35 // indirect
+	webtyp.com/fetch v0.1.36 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
 	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.5 // indirect
@@ -55,10 +55,10 @@ require (
 	webtyp.com/font v0.0.8 // indirect
 	webtyp.com/goesm v0.1.4 // indirect
 	webtyp.com/html v0.0.42 // indirect
-	webtyp.com/idempotency v0.1.45 // indirect
-	webtyp.com/image v0.1.38 // indirect
+	webtyp.com/idempotency v0.1.46 // indirect
+	webtyp.com/image v0.1.39 // indirect
 	webtyp.com/input v0.2.21 // indirect
-	webtyp.com/js v0.1.14 // indirect
+	webtyp.com/js v0.1.15 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/keyring v0.2.16 // indirect
 	webtyp.com/mcp v0.3.59 // indirect
@@ -66,20 +66,20 @@ require (
 	webtyp.com/model v0.2.38 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/orm v0.12.82 // indirect
-	webtyp.com/outbox v0.1.84 // indirect
+	webtyp.com/orm v0.12.83 // indirect
+	webtyp.com/outbox v0.1.85 // indirect
 	webtyp.com/postgres v0.4.61 // indirect
-	webtyp.com/preferences v0.0.39 // indirect
+	webtyp.com/preferences v0.0.40 // indirect
 	webtyp.com/pwa v0.2.72 // indirect
-	webtyp.com/router v0.5.30 // indirect
-	webtyp.com/rpc v0.2.68 // indirect
+	webtyp.com/router v0.5.31 // indirect
+	webtyp.com/rpc v0.2.69 // indirect
 	webtyp.com/screenshot v0.0.2 // indirect
-	webtyp.com/securityevent v0.0.14 // indirect
+	webtyp.com/securityevent v0.0.15 // indirect
 	webtyp.com/sitec v0.2.162 // indirect
 	webtyp.com/storage v0.2.17 // indirect
 	webtyp.com/svg v0.3.56 // indirect
-	webtyp.com/time v0.6.9 // indirect
+	webtyp.com/time v0.6.10 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
-	webtyp.com/unixid v0.3.8 // indirect
-	webtyp.com/view v0.6.139 // indirect
+	webtyp.com/unixid v0.3.9 // indirect
+	webtyp.com/view v0.6.140 // indirect
 )
