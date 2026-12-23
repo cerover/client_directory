@@ -3,7 +3,7 @@ package tests
 import (
 	"testing"
 
-	clientdirectory "github.com/veltylabs/client_directory"
+	clientdirectory "github.com/cerover/client_directory"
 	"webtyp.com/events/inprocess"
 	"webtyp.com/input"
 	"webtyp.com/model"

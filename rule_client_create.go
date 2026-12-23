@@ -1,7 +1,7 @@
 package clientdirectory
 
 import (
-	"github.com/veltylabs/client_directory/kinds"
+	"github.com/cerover/client_directory/kinds"
 	"webtyp.com/crud"
 	"webtyp.com/model"
 	"webtyp.com/storage"

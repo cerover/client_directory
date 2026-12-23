@@ -1,8 +1,8 @@
 package stories
 
 import (
-	clientdirectory "github.com/veltylabs/client_directory"
-	"github.com/veltylabs/client_directory/ui"
+	clientdirectory "github.com/cerover/client_directory"
+	"github.com/cerover/client_directory/ui"
 	"webtyp.com/apptest"
 	"webtyp.com/widget"
 )

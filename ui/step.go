@@ -1,8 +1,7 @@
 package ui
 
 import (
-	clientdirectory "github.com/veltylabs/client_directory"
-	"github.com/veltylabs/client_directory/kinds"
+	clientdirectory "github.com/cerover/client_directory"
 	"webtyp.com/components/selectsearch"
 	"webtyp.com/crud"
 	. "webtyp.com/dom"
@@ -17,12 +16,10 @@ import (
 )
 
 const (
-	textSearchPatient lang.Text = "Search patient: 12.345.678-9 or name"
-	textFullName      lang.Text = "Full name"
-	textPhone         lang.Text = "Phone"
-	textEmail         lang.Text = "Email"
-	textRegisterNew   lang.Text = "Register patient"
+	TextSearchPatient lang.Text = "Search patient: 12.345.678-9 or name"
 	textYears         lang.Text = "years"
+	textPatientsFound lang.Text = "patients found"
+	textNoResultsFor  lang.Text = "No results for"
 )
 
 // PatientStep es el paso «paciente» de una pantalla de otro módulo (p. ej. la reserva de mesón): el personal escribe
@@ -31,31 +28,27 @@ const (
 //
 // Ejemplo: step := ui.NewPatientStep(d); el = step.Render(func(id, name string) { /* avanzar */ })
 type PatientStep struct {
-	caller          router.Caller
-	ids             model.IDGenerator
-	deps            view.BrowserDeps
-	activeByDefault bool
+	caller router.Caller
 
-	document, name, phone, email *SignalString
-	errMsg                       *SignalString
-	result                       *SignalNodes
-	choose                       func(id, name string)
-	sel                          *selectsearch.SelectSearch
-	lastFound                    clientdirectory.ClientList
+	document  *SignalString
+	errMsg    *SignalString
+	result    *SignalNodes
+	choose    func(id, name string)
+	sel       *selectsearch.SelectSearch
+	lastFound clientdirectory.ClientList
+	onCreate  func(module string, start []fmt.KeyValue) // quien usa el paso abre el alta oficial; nil = sin alta
 }
 
-// NewPatientStep arma el paso con lo que la app entrega a las pantallas (conexión, ids, países).
-// Si no se pasan Options, los pacientes nuevos nacen inactivos (cerrado por defecto).
-func NewPatientStep(d view.BrowserDeps, opts ...Options) *PatientStep {
-	activeByDefault := false
-	if len(opts) > 0 {
-		activeByDefault = opts[0].ActiveByDefault
-	}
-	return &PatientStep{
-		caller: d.Caller, ids: d.IDs, deps: d, activeByDefault: activeByDefault,
-		document: NewString(""), name: NewString(""), phone: NewString(""), email: NewString(""),
-		errMsg: NewString(""), result: NewNodes(),
-	}
+// SetOnCreate entrega a quien usa el paso el alta de un paciente nuevo: cuando se buscó un RUT válido que no está
+// registrado y se tocó «+ Añadir», se llama con este módulo y el RUT ya normalizado en su campo, lo que pide
+// view.BrowserDeps.OpenForm para abrir el formulario de «Pacientes» (ARCHITECTURE D96). Sin él, el paso no ofrece alta.
+//
+// Ejemplo: step.SetOnCreate(func(module string, start []fmt.KeyValue) { host.show(d.OpenForm(module, start, picked, closed)) })
+func (s *PatientStep) SetOnCreate(fn func(module string, start []fmt.KeyValue)) { s.onCreate = fn }
+
+// NewPatientStep arma el paso con la conexión que la app entrega a las pantallas.
+func NewPatientStep(d view.BrowserDeps) *PatientStep {
+	return &PatientStep{caller: d.Caller, document: NewString(""), errMsg: NewString(""), result: NewNodes()}
 }
 
 // Render devuelve el paso; choose se llama con el id y el nombre del paciente elegido.
@@ -63,7 +56,7 @@ func (s *PatientStep) Render(choose func(id, name string)) *Element {
 	s.choose = choose
 	s.result = NewNodes()
 	sel := &selectsearch.SelectSearch{
-		Placeholder: textSearchPatient,
+		Placeholder: TextSearchPatient,
 		Clearable:   true,
 		SearchFirst: true,
 		OnSelect: func(id, _ string) {
@@ -74,6 +67,13 @@ func (s *PatientStep) Render(choose func(id, name string)) *Element {
 	sel.Init(nil)
 	sel.OnFilterChange(func(term string) {
 		s.document.Set(term)
+		if term == "" { // limpiar el campo borra el resultado y el mensaje; no busca a todos
+			s.clearResult()
+			return
+		}
+		if s.isFoundID(term) { // selectsearch avisa también al elegir, con el id: ya se eligió, no hay nada que buscar
+			return
+		}
 		s.search()
 	})
 	return h.Div().Child(
@@ -92,14 +92,20 @@ func (s *PatientStep) Focus() {
 
 // Reset deja el paso limpio para una reserva nueva.
 func (s *PatientStep) Reset() {
-	s.errMsg.Set("")
-	s.result.Set(nil)
+	s.clearResult()
 	s.document.Set("")
-	s.name.Set("")
-	s.phone.Set("")
-	s.email.Set("")
 	if s.sel != nil {
 		s.sel.Clear()
+	}
+}
+
+// clearResult borra lo que dejó la última búsqueda: el error, el formulario y la línea del conteo.
+func (s *PatientStep) clearResult() {
+	s.errMsg.Set("")
+	s.result.Set(nil)
+	if s.sel != nil {
+		s.sel.OnCreate = nil
+		s.sel.SetStatus("")
 	}
 }
 
@@ -109,14 +115,15 @@ func (s *PatientStep) operation(action model.Action) router.Operation {
 
 // search busca por lo escrito (documento o nombre): una coincidencia exacta de documento elige al paciente de
 // inmediato, sin paso de confirmación (quien llama ya sabe qué hacer con él); por nombre se listan las fichas para
-// elegir una (escribir a medias nunca elige solo) y ninguna ofrece registrar.
+// elegir una (escribir a medias nunca elige solo). La línea de arriba del desplegable dice cuántos se encontraron o
+// «Sin resultados para …»; solo un RUT válido sin ficha ofrece «+ Añadir», y el alta parte con ese RUT.
 func (s *PatientStep) search() {
-	s.errMsg.Set("")
-	s.result.Set(nil)
+	s.clearResult()
 	doc := s.document.Get()
 	want := doc
+	validRUT := false
 	if normalized, err := input.NormalizeRUT(doc); err == nil {
-		want = normalized
+		want, validRUT = normalized, true
 	}
 	var found clientdirectory.ClientList
 	s.caller.Call(s.operation(model.Read), &crud.ReadArgs{Search: doc, Limit: crud.MaxPage}, &found, func(err error) {
@@ -130,40 +137,30 @@ func (s *PatientStep) search() {
 				return
 			}
 		}
-		if len(found) == 0 {
-			if s.sel != nil {
-				s.sel.SetOptions(nil)
-			}
-			s.result.Set([]*Element{s.registerForm()})
+		if s.sel == nil {
 			return
 		}
+		if len(found) == 0 {
+			s.sel.SetStatus(lang.Translate(textNoResultsFor).String() + " «" + doc + "»")
+			if validRUT && s.onCreate != nil {
+				s.sel.OnCreate = func(string) { s.create(want) }
+			}
+			s.sel.SetOptions(nil)
+			return
+		}
+		count := fmt.Convert(len(found)).String()
+		if len(found) >= crud.MaxPage { // la lectura corta en la página máxima: hay al menos esos, quizá más
+			count += "+"
+		}
+		s.sel.SetStatus(count + " " + lang.Translate(textPatientsFound).String())
 		s.showMatches(found)
 	})
 }
 
-func (s *PatientStep) registerForm() *Element {
-	return h.Div().Child(
-		field(textFullName, "patient-name", "text", s.name),
-		field(textPhone, "patient-phone", "tel", s.phone),
-		field(textEmail, "patient-email", "email", s.email),
-		button("patient-register", textRegisterNew, s.register),
-	)
-}
-
-func (s *PatientStep) register() {
-	s.errMsg.Set("")
-	p := &clientdirectory.Client{
-		Id: s.ids.NewID(), Rut: s.document.Get(), DocumentType: kinds.InitialDocument(s.deps.Countries),
-		Name: s.name.Get(), Phone: s.phone.Get(), Email: s.email.Get(), IsActive: s.activeByDefault,
-	}
-	var saved clientdirectory.Client
-	s.caller.Call(s.operation(model.Create), &crud.CreateArgs{Records: []model.Model{p}}, &saved, func(err error) {
-		if err != nil {
-			s.errMsg.Set(err.Error())
-			return
-		}
-		s.pick(saved)
-	})
+// create entrega a quien usa el paso el alta de un RUT válido sin ficha, con el RUT escrito en su campo.
+func (s *PatientStep) create(rut string) {
+	s.document.Set(rut)
+	s.onCreate(clientdirectory.Definition.Name, []fmt.KeyValue{{Key: clientdirectory.Client_.Rut, Value: rut}})
 }
 
 // showMatches lista las fichas encontradas; tocar una la elige.
@@ -172,15 +169,10 @@ func (s *PatientStep) showMatches(found clientdirectory.ClientList) {
 	if s.sel == nil {
 		return
 	}
-	today := time.FormatISO8601(time.NowUnix())
-	if len(today) >= 10 {
-		today = today[:10]
-	}
 	opts := make([]selectsearch.SsOption, 0, len(found))
 	for _, p := range found {
 		sub := input.FormatRUT(p.Rut)
-		if age := time.AgeYears(p.Birthdate, today); age > 0 {
-			ageText := fmt.Convert(age).String() + " " + lang.Translate(textYears).String()
+		if ageText := ageOf(p.Birthdate); ageText != "" {
 			if sub != "" {
 				sub += " · " + ageText
 			} else {
@@ -196,6 +188,50 @@ func (s *PatientStep) showMatches(found clientdirectory.ClientList) {
 	s.sel.SetOptions(opts)
 }
 
+// Detail lee la ficha id y entrega lo que va junto al nombre del paciente elegido: su edad («45 años»), o "" cuando
+// no tiene fecha de nacimiento o no se pudo leer. Quien usa el paso no conoce la fecha: la pide aquí.
+//
+// Ejemplo: step.Detail(patientID, func(detail string) { age.Set(detail) })
+func (s *PatientStep) Detail(id string, done func(detail string)) {
+	if id == "" {
+		done("")
+		return
+	}
+	var found clientdirectory.ClientList
+	s.caller.Call(s.operation(model.Read), &crud.ReadArgs{ID: id, Limit: 1}, &found, func(err error) {
+		for _, p := range found {
+			if err == nil && p.Id == id {
+				done(ageOf(p.Birthdate))
+				return
+			}
+		}
+		done("")
+	})
+}
+
+// ageOf es la edad en años de quien nació en birthdate («45 años»); "" sin fecha.
+func ageOf(birthdate string) string {
+	today := time.FormatISO8601(time.NowUnix())
+	if len(today) >= 10 {
+		today = today[:10]
+	}
+	age := time.AgeYears(birthdate, today)
+	if age <= 0 {
+		return ""
+	}
+	return fmt.Convert(age).String() + " " + lang.Translate(textYears).String()
+}
+
+// isFoundID dice si term es el id de una ficha de la última lista, es decir, una elección y no algo escrito.
+func (s *PatientStep) isFoundID(term string) bool {
+	for _, p := range s.lastFound {
+		if p.Id == term {
+			return true
+		}
+	}
+	return false
+}
+
 func (s *PatientStep) nameFor(id string) string {
 	for _, p := range s.lastFound {
 		if p.Id == id {
@@ -209,12 +245,4 @@ func (s *PatientStep) nameFor(id string) string {
 func (s *PatientStep) pick(p clientdirectory.Client) {
 	s.result.Set(nil)
 	s.choose(p.Id, p.Name)
-}
-
-func field(label lang.Text, name, kind string, value *SignalString) *Element {
-	return h.Label().Text(lang.Translate(label).String()).Child(h.Input(kind).Attr("name", name).Bind(value))
-}
-
-func button(name string, label lang.Text, run func()) *Element {
-	return h.Button().Attr("type", "button").Attr("name", name).Text(lang.Translate(label).String()).OnClick(func(Event) { run() })
 }

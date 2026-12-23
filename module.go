@@ -3,7 +3,7 @@ package clientdirectory
 import (
 	"strings"
 
-	"github.com/veltylabs/client_directory/kinds"
+	"github.com/cerover/client_directory/kinds"
 	"webtyp.com/country"
 	"webtyp.com/events"
 	"webtyp.com/fmt"

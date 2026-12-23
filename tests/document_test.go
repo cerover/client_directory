@@ -3,9 +3,9 @@ package tests
 import (
 	"testing"
 
-	clientdirectory "github.com/veltylabs/client_directory"
-	"github.com/veltylabs/client_directory/kinds"
-	"github.com/veltylabs/client_directory/ui"
+	clientdirectory "github.com/cerover/client_directory"
+	"github.com/cerover/client_directory/kinds"
+	"github.com/cerover/client_directory/ui"
 	"webtyp.com/crud"
 	"webtyp.com/model"
 	"webtyp.com/view"

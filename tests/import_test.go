@@ -3,8 +3,8 @@ package tests
 import (
 	"testing"
 
-	clientdirectory "github.com/veltylabs/client_directory"
-	"github.com/veltylabs/client_directory/kinds"
+	clientdirectory "github.com/cerover/client_directory"
+	"github.com/cerover/client_directory/kinds"
 )
 
 func TestImportPatientCreatesThenUpdates(t *testing.T) {

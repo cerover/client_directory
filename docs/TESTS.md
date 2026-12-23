@@ -61,3 +61,8 @@
 | [TestSync_PatientsAreOnlyTodaysAgenda](../tests/sync_test.go) | el equipo recibe solo los pacientes de la agenda de hoy; sin agenda, ninguno |
 | [TestActiveDefault_ClosedByDefault](../tests/active_default_test.go) | Con `Deps{}` y `ui.Screens(d)` por defecto, un paciente nuevo nace inactivo (`IsActive == false`). |
 | [TestActiveDefault_EnabledByApp](../tests/active_default_test.go) | Con `Deps{ActiveByDefault: true}` y `ui.ScreensWith(d, ui.Options{ActiveByDefault: true})`, un paciente nuevo nace activo (`IsActive == true`). |
+| [TestPatientStep_NameWithoutResultsNeverOffersCreate](../ui/step_search_test.go) | En el paso «paciente» de otra pantalla, buscar un nombre sin resultados nunca ofrece el alta |
+| [TestPatientStep_UnknownValidRUTOffersCreateWithTheNormalizedRUT](../ui/step_search_test.go) | Un RUT válido sin ficha ofrece «+ Añadir» y pide el formulario de «Pacientes» de este módulo con el RUT normalizado en su campo |
+| [TestPatientStep_WithoutAHostFormThereIsNoCreate](../ui/step_search_test.go) | Sin quien abra el formulario oficial (`SetOnCreate`) no se ofrece alta: el paso no dibuja formulario propio |
+| [TestPatientStep_DetailIsTheAgeOfThePatient](../ui/step_search_test.go) | La pantalla que usa el paso muestra la edad del paciente elegido pidiéndola al paso (`Detail`); sin fecha de nacimiento no hay edad |
+| [TestPatientStep_ClearingRemovesResultAndStatus](../ui/step_search_test.go) | `Reset()` borra el resultado y la oferta de «+ Añadir» de la última búsqueda |

@@ -3,7 +3,7 @@ package migrate
 import (
 	"webtyp.com/ddl"
 
-	clientdirectory "github.com/veltylabs/client_directory"
+	clientdirectory "github.com/cerover/client_directory"
 )
 
 // Migrate reconcilia el esquema de base de datos del cual patient_directory es propietario: Patient.

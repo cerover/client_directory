@@ -3,9 +3,13 @@
 package stories
 
 import (
-	clientdirectory "github.com/veltylabs/client_directory"
-	"github.com/veltylabs/client_directory/ui"
+	clientdirectory "github.com/cerover/client_directory"
+	"github.com/cerover/client_directory/ui"
 	"webtyp.com/apptest"
+	"webtyp.com/components/actionbutton"
+	"webtyp.com/components/drive/selectsearch"
+	ss "webtyp.com/components/selectsearch"
+	"webtyp.com/lang"
 	"webtyp.com/widget"
 )
 
@@ -36,16 +40,15 @@ func AddPatient(ses *apptest.Session, rut, name string) {
 
 // FillNewPatientInStep busca un RUT inexistente en el paso «Paciente» de la reserva, registra al paciente nuevo y avanza.
 func FillNewPatientInStep(ses *apptest.Session, rut, name, phone, email string) {
-	ses.Find(clsSearchInput).Search(rut)
-	ses.FillField("patient-name", name)
-	ses.FillField("patient-phone", phone)
-	ses.FillField("patient-email", email)
-	ses.FindButton("patient-register").Click()
+	selectsearch.Drive(ses, ui.TextSearchPatient).Search(rut)
+	ses.Find(ss.ClsSsCreate).Click()
+	ses.FillField(clientdirectory.Client_.Name, name)
+	ses.Find(actionbutton.NameActionButton.Class(actionbutton.PartPrimary)).WithText(lang.Translate("Done").String()).Click()
 	ses.ExpectPageText(name)
 }
 
 // PickExistingPatientInStep busca un paciente existente por RUT en el paso «Paciente» de la reserva y avanza.
 func PickExistingPatientInStep(ses *apptest.Session, rut, name string) {
-	ses.Find(clsSearchInput).Search(rut)
+	selectsearch.Drive(ses, ui.TextSearchPatient).Search(rut)
 	ses.ExpectPageText(name)
 }

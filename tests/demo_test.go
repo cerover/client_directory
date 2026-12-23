@@ -5,7 +5,7 @@ package tests
 import (
 	"testing"
 
-	"github.com/veltylabs/client_directory/seed"
+	"github.com/cerover/client_directory/seed"
 	"webtyp.com/layout/app/demotest"
 )
 

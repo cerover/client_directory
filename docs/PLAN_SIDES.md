@@ -30,7 +30,7 @@ Regla: skill `project-layout` («Sides: by folder and imports, never by tags»).
 2. Quitar `//go:build !wasm` (y la línea en blanco siguiente) de `stories/given.go`, `stories/h_patient_01_create_rut.go` y `stories/h_patient_02_search.go`.
 
 ### Etapa 2 — Mover `ui/svg.go` a `ui/buildassets/svg.go`
-1. Crear `ui/buildassets/svg.go` (`package buildassets`) importando `"github.com/veltylabs/client_directory/ui"`, `"webtyp.com/svg"` y `"webtyp.com/svg/sprite"`, con `func IconSvg() *sprite.Sprite` usando `ui.ID` y el `sprite.Path(...)` actual de `ui/svg.go`.
+1. Crear `ui/buildassets/svg.go` (`package buildassets`) importando `"github.com/cerover/client_directory/ui"`, `"webtyp.com/svg"` y `"webtyp.com/svg/sprite"`, con `func IconSvg() *sprite.Sprite` usando `ui.ID` y el `sprite.Path(...)` actual de `ui/svg.go`.
 2. Borrar `ui/svg.go`.
 
 ## Verificación

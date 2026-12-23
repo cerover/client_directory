@@ -1,7 +1,7 @@
 package stories
 
 import (
-	"github.com/veltylabs/client_directory/ui"
+	"github.com/cerover/client_directory/ui"
 	"webtyp.com/apptest"
 	"webtyp.com/components/searchbar"
 )

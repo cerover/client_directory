@@ -4,14 +4,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/veltylabs/client_directory/kinds"
+	"github.com/cerover/client_directory/kinds"
 	"webtyp.com/crud"
 	"webtyp.com/model"
 	"webtyp.com/orm"
 	"webtyp.com/router"
 	"webtyp.com/storage/mem"
 
-	clientdirectory "github.com/veltylabs/client_directory"
+	clientdirectory "github.com/cerover/client_directory"
 )
 
 // opOf is the operation of one action on patient.

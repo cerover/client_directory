@@ -1,13 +1,13 @@
 package tests
 
 import (
-	"github.com/veltylabs/client_directory/kinds"
+	"github.com/cerover/client_directory/kinds"
 	"testing"
 	"webtyp.com/model"
 	"webtyp.com/view"
 
-	clientdirectory "github.com/veltylabs/client_directory"
-	"github.com/veltylabs/client_directory/ui"
+	clientdirectory "github.com/cerover/client_directory"
+	"github.com/cerover/client_directory/ui"
 )
 
 func TestUI_Screens(t *testing.T) {

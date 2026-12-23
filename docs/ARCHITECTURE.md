@@ -42,6 +42,18 @@ Narra la creación validada y su notificación atómica. Diagrama detallado en [
   - Si el documento tiene formato inválido, retorna inmediatamente `model.FieldError` (400).
   - Si el documento ya existe en el tenant, retorna `ErrRutAlreadyExists` (409) y no se almacena fila alguna.
 
+### Buscar o registrar desde otra pantalla (`ui.PatientStep`)
+
+El paso «paciente» de otra pantalla (la reserva de recepción) busca al pulsar Enter, por documento o nombre. Un RUT
+exacto elige la ficha de inmediato; si no, el desplegable lista las fichas con una línea arriba que dice cuántas hay
+(«12 pacientes encontrados», «500+» cuando la lectura corta en `crud.MaxPage`) o «Sin resultados para «…»». Solo un RUT
+válido sin ficha ofrece «+ Agregar», y solo si quien usa el paso dio `SetOnCreate(func(module, start))`: al tocarlo
+llama con `client_directory` y el RUT normalizado (`Client_.Rut`), y esa pantalla abre el formulario oficial de alta
+(`view.BrowserDeps.OpenForm`, el mismo de «Pacientes»). El paso no dibuja formulario propio: sin `SetOnCreate` no hay
+alta. `Detail(id, done)` entrega la edad del paciente elegido («45 años»), que la pantalla muestra junto al nombre; sin
+fecha de nacimiento, nada. Un nombre sin resultados nunca ofrece el alta. Limpiar el campo o
+`Reset()` borran el resultado, el mensaje y la oferta.
+
 ### Modificación y desactivación de paciente
 
 - **Camino exitoso:**

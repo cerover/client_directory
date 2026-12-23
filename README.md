@@ -2,7 +2,7 @@
 
 <img src="docs/img/badges.svg">
 
-Registro institucional de pacientes delimitado por organización (tenant) para el ecosistema Velty. Provee identidad y datos de contacto; los diagnósticos y consultas pertenecen a [`clinical_encounter`](https://github.com/veltylabs/clinical_encounter).
+Registro institucional de pacientes delimitado por organización (tenant) para el ecosistema Velty. Provee identidad y datos de contacto; los diagnósticos y consultas pertenecen a [`clinical_encounter`](https://github.com/cerover/clinical_encounter).
 
 ## 1. ¿Por qué existe?
 

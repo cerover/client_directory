@@ -1,9 +1,9 @@
 package seed
 
 import (
-	clientdirectory "github.com/veltylabs/client_directory"
-	"github.com/veltylabs/client_directory/migrate"
-	"github.com/veltylabs/client_directory/ui"
+	clientdirectory "github.com/cerover/client_directory"
+	"github.com/cerover/client_directory/migrate"
+	"github.com/cerover/client_directory/ui"
 	"webtyp.com/country"
 	"webtyp.com/crud"
 	"webtyp.com/ddl"

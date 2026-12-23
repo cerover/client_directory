@@ -9,7 +9,7 @@ import (
 	"webtyp.com/orm"
 	"webtyp.com/storage/mem"
 
-	clientdirectory "github.com/veltylabs/client_directory"
+	clientdirectory "github.com/cerover/client_directory"
 )
 
 type fakePublisher struct {
