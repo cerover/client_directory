@@ -44,7 +44,7 @@ require (
 	webtyp.com/device v0.1.6 // indirect
 	webtyp.com/document v0.0.8 // indirect
 	webtyp.com/dom v0.13.48 // indirect
-	webtyp.com/env v0.1.10 // indirect
+	webtyp.com/env v0.1.11 // indirect
 	webtyp.com/escape v0.1.2 // indirect
 	webtyp.com/events v0.1.24 // indirect
 	webtyp.com/fetch v0.1.35 // indirect
@@ -60,7 +60,7 @@ require (
 	webtyp.com/input v0.2.21 // indirect
 	webtyp.com/js v0.1.14 // indirect
 	webtyp.com/json v0.5.40 // indirect
-	webtyp.com/keyring v0.2.15 // indirect
+	webtyp.com/keyring v0.2.16 // indirect
 	webtyp.com/mcp v0.3.59 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/model v0.2.38 // indirect
@@ -75,7 +75,7 @@ require (
 	webtyp.com/rpc v0.2.68 // indirect
 	webtyp.com/screenshot v0.0.2 // indirect
 	webtyp.com/securityevent v0.0.14 // indirect
-	webtyp.com/sitec v0.2.159 // indirect
+	webtyp.com/sitec v0.2.162 // indirect
 	webtyp.com/storage v0.2.17 // indirect
 	webtyp.com/svg v0.3.56 // indirect
 	webtyp.com/time v0.6.9 // indirect
