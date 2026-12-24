@@ -14,7 +14,7 @@ require (
 	webtyp.com/html v0.0.42
 	webtyp.com/input v0.2.24
 	webtyp.com/lang v0.1.30
-	webtyp.com/layout v0.3.214
+	webtyp.com/layout v0.3.215
 	webtyp.com/model v0.2.39
 	webtyp.com/orm v0.12.87
 	webtyp.com/router v0.5.31
@@ -34,9 +34,9 @@ require (
 	webtyp.com/changelog v0.2.85 // indirect
 	webtyp.com/context v0.0.25 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
-	webtyp.com/definitioncheck v0.0.20 // indirect
+	webtyp.com/definitioncheck v0.0.21 // indirect
 	webtyp.com/document v0.0.8 // indirect
-	webtyp.com/erd v0.0.97 // indirect
+	webtyp.com/erd v0.0.98 // indirect
 	webtyp.com/escape v0.1.2 // indirect
 	webtyp.com/fetch v0.1.36 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
