@@ -3,7 +3,7 @@ module github.com/cerover/client_directory
 go 1.27.4
 
 require (
-	webtyp.com/components v0.8.110
+	webtyp.com/components v0.8.111
 	webtyp.com/country v0.0.10
 	webtyp.com/crud v0.0.65
 	webtyp.com/dbsync v0.3.135
@@ -14,7 +14,7 @@ require (
 	webtyp.com/html v0.0.42
 	webtyp.com/input v0.2.24
 	webtyp.com/lang v0.1.30
-	webtyp.com/layout v0.3.213
+	webtyp.com/layout v0.3.214
 	webtyp.com/model v0.2.39
 	webtyp.com/orm v0.12.87
 	webtyp.com/router v0.5.31
@@ -42,7 +42,7 @@ require (
 	webtyp.com/filepath v0.1.3 // indirect
 	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.5 // indirect
-	webtyp.com/form v0.4.105 // indirect
+	webtyp.com/form v0.4.106 // indirect
 	webtyp.com/gamepad v0.0.6 // indirect
 	webtyp.com/icons v0.0.68 // indirect
 	webtyp.com/idempotency v0.1.48 // indirect
