@@ -5,7 +5,7 @@ go 1.27.4
 replace github.com/cerover/client_directory => ..
 
 require (
-	github.com/cerover/client_directory v0.1.172
+	github.com/cerover/client_directory v0.1.173
 	webtyp.com/apptest v0.0.34
 	webtyp.com/components v0.8.109
 	webtyp.com/components/drive v0.8.109
