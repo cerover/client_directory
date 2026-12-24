@@ -36,13 +36,13 @@ require (
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/definitioncheck v0.0.21 // indirect
 	webtyp.com/document v0.0.8 // indirect
-	webtyp.com/erd v0.0.98 // indirect
+	webtyp.com/erd v0.0.99 // indirect
 	webtyp.com/escape v0.1.2 // indirect
 	webtyp.com/fetch v0.1.36 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
 	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.5 // indirect
-	webtyp.com/form v0.4.106 // indirect
+	webtyp.com/form v0.4.107 // indirect
 	webtyp.com/gamepad v0.0.6 // indirect
 	webtyp.com/icons v0.0.68 // indirect
 	webtyp.com/idempotency v0.1.48 // indirect
