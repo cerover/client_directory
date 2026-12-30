@@ -66,3 +66,4 @@
 | [TestPatientStep_WithoutAHostFormThereIsNoCreate](../ui/step_search_test.go) | Sin quien abra el formulario oficial (`SetOnCreate`) no se ofrece alta: el paso no dibuja formulario propio |
 | [TestPatientStep_DetailIsTheAgeOfThePatient](../ui/step_search_test.go) | La pantalla que usa el paso muestra la edad del paciente elegido pidiéndola al paso (`Detail`); sin fecha de nacimiento no hay edad |
 | [TestPatientStep_ClearingRemovesResultAndStatus](../ui/step_search_test.go) | `Reset()` borra el resultado y la oferta de «+ Añadir» de la última búsqueda |
+| [TestPatientBirthdates_OfThisTenantOnly](../tests/readers_test.go) | Las fechas de nacimiento para contar edades salen solo de los pacientes de esta organización. |

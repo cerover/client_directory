@@ -152,3 +152,20 @@ func TestCreatePatientDuplicate(t *testing.T) {
 		t.Errorf("expected ErrRutAlreadyExists, got %v", err)
 	}
 }
+
+func TestPatientBirthdates_OfThisTenantOnly(t *testing.T) {
+	m, _, err := setupModuleWithTenant("t1")
+	if err != nil {
+		t.Fatalf("setup: %v", err)
+	}
+	if _, err = m.ImportPatient(clientdirectory.Client{Id: "p1", TenantId: "t1", DocumentType: kinds.DocumentRUT, Rut: "12.345.678-5", Name: "Ana", Birthdate: "1980-05-02"}); err != nil {
+		t.Fatalf("import: %v", err)
+	}
+	ids, births, err := m.PatientBirthdates("t1")
+	if err != nil || len(ids) != 1 || ids[0] != "p1" || births[0] != "1980-05-02" {
+		t.Errorf("ids %v births %v err %v", ids, births, err)
+	}
+	if ids, _, _ := m.PatientBirthdates("t2"); len(ids) != 0 {
+		t.Errorf("another tenant got %v", ids)
+	}
+}

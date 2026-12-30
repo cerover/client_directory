@@ -109,3 +109,17 @@ func (m *Module) CreatePatient(tenantID, id, documentNumber, name, phone, email 
 	}
 	return p.Id, nil
 }
+
+// PatientBirthdates entrega el id y la fecha de nacimiento ("YYYY-MM-DD", "" si no la tiene) de todos los pacientes: con
+// ellos un informe cuenta las edades sin leer paciente por paciente.
+// Ejemplo: ids, births, err := m.PatientBirthdates("t1")
+func (m *Module) PatientBirthdates(tenantID string) (patientIDs, birthdates []string, err error) {
+	if tenantID != m.tenantID {
+		return nil, nil, nil
+	}
+	err = m.store.ReadAll(func() model.Model { return &Client{} }, crud.Query{}, func(r model.Model) {
+		p := r.(*Client)
+		patientIDs, birthdates = append(patientIDs, p.Id), append(birthdates, p.Birthdate)
+	})
+	return patientIDs, birthdates, err
+}
