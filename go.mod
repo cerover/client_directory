@@ -14,7 +14,7 @@ require (
 	webtyp.com/html v0.0.42
 	webtyp.com/input v0.2.25
 	webtyp.com/lang v0.1.30
-	webtyp.com/layout v0.4.7
+	webtyp.com/layout v0.4.8
 	webtyp.com/model v0.3.2
 	webtyp.com/orm v0.12.88
 	webtyp.com/router v0.5.32
@@ -49,8 +49,8 @@ require (
 	webtyp.com/image v0.1.42 // indirect
 	webtyp.com/js v0.1.15 // indirect
 	webtyp.com/json v0.5.40 // indirect
-	webtyp.com/jsvalue v0.1.29 // indirect
-	webtyp.com/media v0.0.66 // indirect
+	webtyp.com/jsvalue v0.1.30 // indirect
+	webtyp.com/media v0.0.67 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/outbox v0.1.87 // indirect
 	webtyp.com/preferences v0.0.45 // indirect
