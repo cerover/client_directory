@@ -6,7 +6,7 @@ replace github.com/cerover/client_directory => ..
 
 require (
 	github.com/cerover/client_directory v0.2.0
-	webtyp.com/apptest v0.0.44
+	webtyp.com/apptest v0.0.45
 	webtyp.com/components v0.9.0
 	webtyp.com/components/drive v0.8.109
 	webtyp.com/lang v0.1.30
@@ -75,7 +75,7 @@ require (
 	webtyp.com/rpc v0.2.74 // indirect
 	webtyp.com/screenshot v0.0.2 // indirect
 	webtyp.com/securityevent v0.0.16 // indirect
-	webtyp.com/sitec v0.2.171 // indirect
+	webtyp.com/sitec v0.2.172 // indirect
 	webtyp.com/storage v0.2.18 // indirect
 	webtyp.com/svg v0.3.56 // indirect
 	webtyp.com/time v0.6.10 // indirect
